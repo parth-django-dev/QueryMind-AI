@@ -9,6 +9,7 @@ load_dotenv(BASE_DIR / '.env')
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.environ["SECRET_KEY"]
+DATABASE_ENCRYPTION_KEY = os.environ["DATABASE_ENCRYPTION_KEY"]
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DEBUG", "false").lower() in ("true", "1", "yes")
@@ -40,6 +41,7 @@ INSTALLED_APPS = [
     'accounts',
     'workspaces',
     'rest_framework_simplejwt.token_blacklist',
+    'connections',
 ]
 
 AUTH_USER_MODEL = "accounts.User"
