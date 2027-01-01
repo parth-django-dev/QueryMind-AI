@@ -5,7 +5,7 @@ from django.shortcuts import get_object_or_404
 from rest_framework.exceptions import PermissionDenied
 from .models import Workspace
 from .permissions import IsWorkspaceOwnerOrReadOnly
-from .serializers import WorkspaceSerializer, MembershipSerializer
+from .serializers import WorkspaceSerializer, MembershipSerializer, MembershipRoleUpdateSerializer
 
 
 def accessible_workspaces(user):
@@ -56,4 +56,14 @@ class MembershipListCreateView(generics.ListCreateAPIView):
         workspace = self.get_workspace()
         serializer.save(workspace=workspace)
     
-    
+class MembershipDetailView(generics.RetrieveUpdateDestroyAPIView):
+    serializer_class = MembershipRoleUpdateSerializer
+    permission_classes = [IsAuthenticated]
+    http_method_names = ['patch','delete','options']
+
+    def get_queryset(self):
+        workspace = get_object_or_404(accessible_workspaces(self.request.user), pk=self.kwargs['workspace_id'])
+        if workspace.owner_id != self.request.user.pk:
+            raise PermissionDenied("Only workspace owners can manage members.")
+        
+        return workspace.memberships.all()

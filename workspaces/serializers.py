@@ -38,3 +38,10 @@ class MembershipSerializer(serializers.ModelSerializer):
 
         attrs['user'] = user
         return attrs
+
+class MembershipRoleUpdateSerializer(serializers.ModelSerializer):
+    
+    class Meta:
+        model = Membership
+        fields = ['role']
+        
